@@ -1,0 +1,149 @@
+﻿<Window x:Class="Magnetometric.Views.ProfilesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Magnetometric.Views"
+        mc:Ignorable="d"
+        Title="Управление профилями" Height="720" Width="1100"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style x:Key="ActiveButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#2C7DA0"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style x:Key="InactiveButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E8F0FE"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="#2C7DA0"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="280"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель навигации -->
+        <WrapPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Margin="10,15,0,0">
+            <Button Content="Главная" Height="35" Margin="5,0,5,0" Width="100"
+                    FontSize="16" Style="{StaticResource InactiveButtonStyle}"
+                    Click="Button_Main_Click"/>
+            <Button Content="Проекты" Height="35" Margin="5,0,5,0" Width="100"
+                    FontSize="16" Style="{StaticResource InactiveButtonStyle}"
+                    Click="Button_Projects_Click"/>
+            <Button Content="Площади" Height="35" Margin="5,0,5,0" Width="100"
+                    FontSize="16" Style="{StaticResource InactiveButtonStyle}"
+                    Click="Button_Sites_Click"/>
+            <Button Content="Профили" Height="35" Margin="5,0,5,0" Width="100"
+                    FontSize="16" Style="{StaticResource ActiveButtonStyle}"/>
+            <Button Content="Оборудование" Height="35" Margin="5,0,5,0" Width="120"
+                    FontSize="16" Style="{StaticResource InactiveButtonStyle}"
+                    Click="Button_Equipment_Click"/>
+            <Button Content="Справочники" Height="35" Margin="5,0,5,0" Width="110"
+                    FontSize="16" Style="{StaticResource InactiveButtonStyle}"
+                    Click="Button_Directories_Click"/>
+            <Button Content="Администрирование" Height="35" Margin="5,0,5,0" Width="150"
+                    FontSize="16" Style="{StaticResource InactiveButtonStyle}"
+                    Click="Button_Admin_Click"/>
+        </WrapPanel>
+
+        <!-- Левая панель - фильтры -->
+        <StackPanel Grid.Column="0" Grid.Row="1" Grid.RowSpan="3" 
+                    Background="#F5F8FC" Margin="5,5,0,5">
+
+            <TextBlock Text="Фильтры профилей" FontSize="18" FontWeight="Bold" 
+                       Foreground="#2C7DA0" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Проект" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <ComboBox x:Name="ProjectFilterComboBox" Height="35" FontSize="13"
+                      Background="White" Margin="0,0,0,15"
+                      SelectionChanged="ProjectFilterComboBox_SelectionChanged"/>
+
+            <TextBlock Text="Площадь работ" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <ComboBox x:Name="SiteFilterComboBox" Height="35" FontSize="13"
+                      Background="White" Margin="0,0,0,15"
+                      SelectionChanged="SiteFilterComboBox_SelectionChanged"/>
+
+            <TextBlock Text="Длина от (м)" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBox x:Name="MinLengthTextBox" Height="30" FontSize="13"
+                     Background="White" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Длина до (м)" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBox x:Name="MaxLengthTextBox" Height="30" FontSize="13"
+                     Background="White" Margin="0,0,0,15"/>
+
+            <Button Content="Сбросить фильтры" Height="35" Margin="0,25,0,0"
+                    Background="#E74C3C" Foreground="White" FontSize="13" FontWeight="SemiBold"
+                    Click="Button_ResetFilters_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </StackPanel>
+
+        <!-- Правая панель - таблица профилей -->
+        <StackPanel Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" Margin="10,5,10,5">
+            <WrapPanel Margin="0,0,0,10">
+                <TextBlock Text="Список профилей" FontSize="18" FontWeight="Bold" 
+                           VerticalAlignment="Center" Width="880" Foreground="#2C7DA0"/>
+                <Button x:Name="BtnAddProfile" Content="+ Добавить профиль" Width="160" Height="35"
+                        Background="#27AE60" Foreground="White" FontSize="13" FontWeight="SemiBold"
+                        Click="BtnAddProfile_Click" Visibility="Collapsed">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </WrapPanel>
+
+            <DataGrid x:Name="ProfilesDataGrid" Height="600" AutoGenerateColumns="False"
+                      IsReadOnly="True" AlternatingRowBackground="#F9F9F9"
+                      RowHeight="35" FontSize="12"
+                      SelectionChanged="ProfilesDataGrid_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding ProfileId}" Width="50"/>
+                    <DataGridTextColumn Header="Название профиля" Binding="{Binding Name}" Width="180"/>
+                    <DataGridTextColumn Header="Площадь" Binding="{Binding Site.Name}" Width="180"/>
+                    <DataGridTextColumn Header="Проект" Binding="{Binding Site.Project.Name}" Width="180"/>
+                    <DataGridTextColumn Header="Длина, м" Binding="{Binding LengthM, StringFormat=F0}" Width="100"/>
+                    <DataGridTextColumn Header="Азимут, °" Binding="{Binding AzimuthDegrees, StringFormat=F1}" Width="80"/>
+                    <DataGridTextColumn Header="Координаты" Width="*" MinWidth="200">
+                        <DataGridTextColumn.Binding>
+                            <MultiBinding StringFormat="({0:F0};{1:F0}) → ({2:F0};{3:F0})">
+                                <Binding Path="StartPointX"/>
+                                <Binding Path="StartPointY"/>
+                                <Binding Path="EndPointX"/>
+                                <Binding Path="EndPointY"/>
+                            </MultiBinding>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,147 @@
+﻿<Window x:Class="Magnetometric.Views.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Magnetometric.Views"
+        mc:Ignorable="d"
+        Title="Администрирование" Height="720" Width="1100"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style x:Key="ActiveButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#2C7DA0"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style x:Key="InactiveButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E8F0FE"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="#2C7DA0"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="DangerButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#E74C3C"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#C0392B"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель навигации -->
+        <WrapPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Margin="10,15,0,0">
+            <Button Content="Главная" Height="35" Margin="5,0,5,0" Width="100"
+                    FontSize="16" Style="{StaticResource InactiveButtonStyle}"
+                    Click="Button_Main_Click"/>
+            <Button Content="Проекты" Height="35" Margin="5,0,5,0" Width="100"
+                    FontSize="16" Style="{StaticResource InactiveButtonStyle}"
+                    Click="Button_Projects_Click"/>
+            <Button Content="Площади" Height="35" Margin="5,0,5,0" Width="100"
+                    FontSize="16" Style="{StaticResource InactiveButtonStyle}"
+                    Click="Button_Sites_Click"/>
+            <Button Content="Профили" Height="35" Margin="5,0,5,0" Width="100"
+                    FontSize="16" Style="{StaticResource InactiveButtonStyle}"
+                    Click="Button_Profiles_Click"/>
+            <Button Content="Оборудование" Height="35" Margin="5,0,5,0" Width="120"
+                    FontSize="16" Style="{StaticResource InactiveButtonStyle}"
+                    Click="Button_Equipment_Click"/>
+            <Button Content="Справочники" Height="35" Margin="5,0,5,0" Width="110"
+                    FontSize="16" Style="{StaticResource InactiveButtonStyle}"
+                    Click="Button_Directories_Click"/>
+            <Button Content="Администрирование" Height="35" Margin="5,0,5,0" Width="150"
+                    FontSize="16" Style="{StaticResource ActiveButtonStyle}"/>
+        </WrapPanel>
+
+        <!-- Левая панель - фильтры -->
+        <StackPanel Grid.Column="0" Grid.Row="1" Grid.RowSpan="3" 
+                    Background="#F5F8FC" Margin="5,5,0,5">
+
+            <TextBlock Text="Фильтры пользователей" FontSize="18" FontWeight="Bold" 
+                       Foreground="#2C7DA0" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Роль" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <ComboBox x:Name="RoleFilterComboBox" Height="35" FontSize="13"
+                      Background="White" Margin="0,0,0,15"
+                      SelectionChanged="Filter_SelectionChanged"/>
+
+            <TextBlock Text="Дата регистрации" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <DatePicker x:Name="DateFilterPicker" Height="35" FontSize="13"
+                        Background="White" Margin="0,0,0,15"
+                        SelectedDateChanged="Filter_SelectionChanged"/>
+
+            <TextBlock Text="Поиск по фамилии" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBox x:Name="SearchTextBox" Height="35" FontSize="13"
+                     Background="White" Margin="0,0,0,15"
+                     TextChanged="SearchTextBox_TextChanged"/>
+
+            <Button Content="Сбросить фильтры" Height="35" Margin="0,25,0,0"
+                    Background="#E74C3C" Foreground="White" FontSize="13" FontWeight="SemiBold"
+                    Click="Button_ResetFilters_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+            
+        </StackPanel>
+        
+            <!-- Правая панель - таблица пользователей -->
+        <StackPanel Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" Margin="10,5,10,5">
+            <WrapPanel Margin="0,0,0,10">
+                <TextBlock Text="Управление пользователями" FontSize="18" FontWeight="Bold" 
+                           VerticalAlignment="Center" Width="880" Foreground="#2C7DA0"/>
+                <Button x:Name="BtnAddUser" Content="+ Добавить пользователя" Width="180" Height="35"
+                        Background="#27AE60" Foreground="White" FontSize="13" FontWeight="SemiBold"
+                        Click="BtnAddUser_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </WrapPanel>
+
+            <DataGrid x:Name="UsersDataGrid" Height="600" AutoGenerateColumns="False"
+                      IsReadOnly="True" AlternatingRowBackground="#F9F9F9"
+                      RowHeight="35" FontSize="12">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding PersonId}" Width="50"/>
+                    <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="120"/>
+                    <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" Width="120"/>
+                    <DataGridTextColumn Header="Отчество" Binding="{Binding MiddleName}" Width="120"/>
+                    <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="150"/>
+                    <DataGridTextColumn Header="Роль" Binding="{Binding Role.Name}" Width="100"/>
+                    <DataGridTextColumn Header="Дата регистрации" Binding="{Binding CreatedAt, StringFormat=dd.MM.yyyy}" Width="110"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</Window>
